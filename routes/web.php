@@ -36,6 +36,7 @@ use App\Http\Controllers\SiteController;
 
 Route::get('/', [SiteController::class, 'index'])->name('site.home');
 Route::get('/equity', [SiteController::class, 'equity' ])->name('site.equity');
+Route::post('/leads',[SiteController::class, 'leadStore'])->name('site.leadStore');
 
 // DEFAULT DASHBOARD & PROFILE
 Route::middleware('auth')->group(function () {

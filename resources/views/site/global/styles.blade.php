@@ -397,4 +397,13 @@ footer{background:#060A14;padding:40px 60px;display:flex;justify-content:space-b
   .form-row{grid-template-columns:1fr;}
   footer{padding:32px 22px;flex-direction:column;align-items:flex-start;}
 }
+
+.alert.alert-danger{
+   font-size: 10px;
+   color: red;
+}
+
+.error svg{
+   width: 20px;
+}
 </style>
