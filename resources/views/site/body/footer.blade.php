@@ -7,7 +7,7 @@
     <a href="#servicos">Serviços</a>
     <a href="#pacotes">Planos</a>
     <a href="#maturidade">Diagnóstico</a>
-    <a href="#equity" style="color:var(--gold)">Equity Media ★</a>
+    <a href="{{route('site.equity')}}" style="color:var(--gold)">Equity Media ★</a>
     <a href="#contato">Falar com especialista</a>
   </div>
   <div class="footer-copy">© 2025 SMKTY — Todos os direitos reservados</div>
