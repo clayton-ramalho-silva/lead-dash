@@ -17,6 +17,7 @@ use App\Http\Controllers\Dashboard\OrderController;
 use App\Http\Controllers\Dashboard\PosController;
 use App\Http\Controllers\Dashboard\RoleController;
 use App\Http\Controllers\Dashboard\UserController;
+use App\Http\Controllers\SiteController;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,10 +30,12 @@ use App\Http\Controllers\Dashboard\UserController;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
 
+Route::get('/', [SiteController::class, 'index'])->name('site.home');
+Route::get('/equity', [SiteController::class, 'equity' ])->name('site.equity');
 
 // DEFAULT DASHBOARD & PROFILE
 Route::middleware('auth')->group(function () {
