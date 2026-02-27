@@ -18,11 +18,20 @@
                     </a>
                 </li>
 
-                @if (auth()->user()->can('pos.menu'))
+                 @if (auth()->user()->can('pos.menu'))
                     <li class="{{ Request::is('pos*') ? 'active' : '' }}">
                         <a href="{{ route('pos.index') }}" class="svg-icon">
                             <x-heroicon-o-shopping-cart class="w-6 h-6" />
                             <span class="ml-3">POS</span>
+                            </a>
+                            </li>
+                @endif
+
+                @if (auth()->user()->can('pos.menu'))
+                    <li class="{{ Request::is('leads*') ? 'active' : '' }}">
+                        <a href="{{ route('leads.index') }}" class="svg-icon">
+                            <x-heroicon-o-user-group class="w-6 h-6" />
+                            <span class="ml-3">Leads</span>
                             </a>
                             </li>
                 @endif

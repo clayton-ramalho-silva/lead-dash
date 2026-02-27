@@ -13,6 +13,7 @@ use App\Http\Controllers\Dashboard\AttendanceController;
 use App\Http\Controllers\Dashboard\AdvanceSalaryController;
 use App\Http\Controllers\Dashboard\DatabaseBackupController;
 use App\Http\Controllers\Dashboard\HelpController;
+use App\Http\Controllers\Dashboard\LeadController;
 use App\Http\Controllers\Dashboard\OrderController;
 use App\Http\Controllers\Dashboard\PosController;
 use App\Http\Controllers\Dashboard\RoleController;
@@ -36,7 +37,13 @@ use App\Http\Controllers\SiteController;
 
 Route::get('/', [SiteController::class, 'index'])->name('site.home');
 Route::get('/equity', [SiteController::class, 'equity' ])->name('site.equity');
-Route::post('/leads',[SiteController::class, 'leadStore'])->name('site.leadStore');
+Route::post('/leads-store',[SiteController::class, 'leadStore'])->name('site.leadStore');
+
+
+// ====== LEADS ======
+Route::middleware('auth')->group(function () {
+    Route::resource('/leads', LeadController::class);
+});
 
 // DEFAULT DASHBOARD & PROFILE
 Route::middleware('auth')->group(function () {
