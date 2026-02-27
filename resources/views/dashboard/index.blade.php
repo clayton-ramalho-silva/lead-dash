@@ -26,9 +26,9 @@
                             store today.</p>
                     </div>
                     <div>
-                        <a href="{{ route('pos.index') }}" class="btn btn-primary">
+                        <a href="{{ route('leads.index') }}" class="btn btn-primary">
                             <x-heroicon-o-computer-desktop class="w-5 h-5 mr-2" />
-                            Go to POS
+                            Go to LEAD
                         </a>
                     </div>
                 </div>
@@ -116,7 +116,7 @@
                 <div class="card card-block card-stretch card-height">
                     <div class="card-header d-flex justify-content-between">
                         <div class="header-title">
-                            <h4 class="card-title">Monthly Sales Overview ({{ date('Y') }})</h4>
+                            <h4 class="card-title">Mensal Leads Overview ({{ date('Y') }})</h4>
                         </div>
                     </div>
                     <div class="card-body">
@@ -126,14 +126,14 @@
             </div>
 
             <!-- Bottom Section: Recent Orders & Top Products -->
-            <div class="col-lg-7 col-md-12">
+            <div class="col-lg-12 col-md-12">
                 <div class="card card-block card-stretch card-height">
                     <div class="card-header d-flex justify-content-between">
                         <div class="header-title">
-                            <h4 class="card-title">Recent Orders</h4>
+                            <h4 class="card-title">Recent Leads</h4>
                         </div>
                         <div class="card-header-toolbar d-flex align-items-center">
-                            <a href="{{ route('order.pendingOrders') }}"
+                            <a href="{{ route('leads.index') }}"
                                 class="btn btn-outline-primary position-relative text-nowrap">View All</a>
                         </div>
                     </div>
@@ -142,34 +142,29 @@
                             <table class="table mb-0">
                                 <thead class="bg-white text-uppercase">
                                     <tr class="ligth ligth-data">
-                                        <th>Date</th>
-                                        <th>Customer</th>
-                                        <th>Amount</th>
-                                        <th>Status</th>
+                                        <th>Data</th>
+                                        <th>Nome</th>
+                                        <th>Empresa</th>
+                                        <th>E-mail</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody class="ligth-body">
-                                    @forelse($recent_orders as $order)
+                                    @forelse($leads as $lead)                                    
                                         <tr>
-                                            <td>{{ $order->created_at->format('d M Y') }}</td>
-                                            <td>{{ $order->customer->name ?? 'Walk-in Customer' }}</td>
-                                            <td>${{ number_format($order->total, 2) }}</td>
+                                            <td>{{ $lead->created_at->format('d M Y') }}</td>
+                                            <td>{{ $lead->name ?? 'Walk-in Customer' }}</td>
+                                            <td>{{ $lead->empresa }}</td>
+                                            <td>  {{ $lead->email}}</td>
                                             <td>
-                                                <span
-                                                    class="badge {{ $order->order_status == 'complete' ? 'bg-success' : 'bg-warning' }}">
-                                                    {{ ucfirst($order->order_status) }}
-                                                </span>
-                                            </td>
-                                            <td>
-                                                <a class="btn btn-primary btn-sm" href="{{ route('order.orderDetails', $order->id) }}">
+                                                <a class="btn btn-primary btn-sm" href="{{ route('leads.show', $lead->id) }}">
                                                     <x-heroicon-o-eye class="w-4 h-4" />
                                                 </a>
                                             </td>
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="5" class="text-center">No recent orders found.</td>
+                                            <td colspan="5" class="text-center">No recent leads found.</td>
                                         </tr>
                                     @endforelse
                                 </tbody>
@@ -179,7 +174,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-5 col-md-12">
+            {{-- <div class="col-lg-5 col-md-12">
                 <div class="card card-block card-stretch card-height">
                     <div class="card-header d-flex justify-content-between">
                         <div class="header-title">
@@ -213,7 +208,7 @@
                         </div>
                     </div>
                 </div>
-                </div>
+            </div> --}}
         </div>
     </div>
 @endsection

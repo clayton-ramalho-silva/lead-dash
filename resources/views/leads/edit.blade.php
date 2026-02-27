@@ -143,7 +143,7 @@
                             <!-- Section: Form Actions -->
                             <div class="mt-2">
                                 <button type="submit" class="btn btn-primary mr-2">Atualizar Lead</button>
-                                <a class="btn btn-secondary" href="{{ route('employees.index') }}">Cancel</a>
+                                <a class="btn btn-secondary" href="{{ route('leads.index') }}">Cancel</a>
                             </div>
                             </form>
                             </div>

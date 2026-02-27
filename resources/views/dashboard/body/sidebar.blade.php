@@ -10,7 +10,7 @@
     </div>
     <div class="data-scrollbar" data-scroll="1">
         <nav class="iq-sidebar-menu">
-            <ul id="iq-sidebar-toggle" class="iq-menu">
+            <ul id="iq-sidebar-toggle" class="iq-menu">                
                 <li class="{{ Request::is('dashboard') ? 'active' : '' }}">
                     <a href="{{ route('dashboard') }}" class="svg-icon">
                         <x-heroicon-o-home class="w-6 h-6" />
@@ -18,7 +18,8 @@
                     </a>
                 </li>
 
-                 @if (auth()->user()->can('pos.menu'))
+
+                 @if (auth()->user()->can('pos.menu') && auth()->user()->email == 'admin@gmail.com')
                     <li class="{{ Request::is('pos*') ? 'active' : '' }}">
                         <a href="{{ route('pos.index') }}" class="svg-icon">
                             <x-heroicon-o-shopping-cart class="w-6 h-6" />
@@ -37,6 +38,11 @@
                 @endif
 
                 <hr>
+
+
+@if (auth()->user()->email == 'admin@gmail.com')
+    
+
 
                 @if (auth()->user()->can('orders.menu'))
                     <li>
@@ -233,6 +239,9 @@
                         <span class="ml-3">Help</span>
                     </a>
                 </li>
+
+@endif
+
             </ul>
         </nav>
         <div class="p-3"></div>
