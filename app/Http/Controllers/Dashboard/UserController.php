@@ -52,8 +52,10 @@ class UserController extends Controller
      */
     public function store(\App\Http\Requests\User\StoreUserRequest $request)
     {
+        
         $validatedData = $request->validated();
         $validatedData['password'] = Hash::make($request->password);
+        
 
         /**
          * Handle upload image with Storage.

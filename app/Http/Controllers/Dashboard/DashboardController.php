@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Lead;
 
 class DashboardController extends Controller
 {
@@ -51,11 +52,15 @@ class DashboardController extends Controller
             $chart_data[] = $monthly_sales[$i] ?? 0;
         }
 
+       
+
         // 5. Recent Transactions
         $recent_orders = Order::with('customer')
             ->latest()
             ->take(5)
             ->get();
+
+        $leads = Lead::select(['id','created_at','nome','empresa','email'])->get(10);
 
         return view('dashboard.index', [
             'total_paid' => $total_paid,
@@ -66,6 +71,7 @@ class DashboardController extends Controller
             'top_products' => $top_products,
             'chart_data' => json_encode($chart_data),
             'recent_orders' => $recent_orders,
+            'leads' => $leads,
         ]);
     }
 }

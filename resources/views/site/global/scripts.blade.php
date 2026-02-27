@@ -1,4 +1,4 @@
-<script>
+<script>  
 const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('on'),i*70);});},{threshold:.07});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
@@ -77,8 +77,8 @@ function restartQuiz(){
   updateProgress();
   document.querySelector('.quiz-wrapper').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function submitForm(){
-  document.getElementById('form-body').style.display='none';
-  document.getElementById('form-success').classList.add('show');
-}
+// function submitForm(){
+//   document.getElementById('form-body').style.display='none';
+//   document.getElementById('form-success').classList.add('show');
+// }
 </script>

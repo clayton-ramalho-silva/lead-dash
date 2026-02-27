@@ -2,7 +2,7 @@
 <div class="iq-sidebar sidebar-default ">
     <div class="iq-sidebar-logo d-flex align-items-center justify-content-between">
         <a href="{{ route('dashboard') }}" class="header-logo">
-            <img src="{{ asset('assets/images/logo.png') }}" class="img-fluid rounded-normal light-logo" alt="logo"><h5 class="logo-title light-logo ml-3">POSDash</h5>
+            <img src="{{ asset('assets/images/logo.png') }}" class="img-fluid rounded-normal light-logo" alt="logo"><h5 class="logo-title light-logo ml-3">LEAD Dash</h5>
         </a>
         <div class="iq-menu-bt-sidebar ml-0">
             <x-heroicon-o-bars-3 class="wrapper-menu w-8 h-8" />
@@ -10,7 +10,7 @@
     </div>
     <div class="data-scrollbar" data-scroll="1">
         <nav class="iq-sidebar-menu">
-            <ul id="iq-sidebar-toggle" class="iq-menu">
+            <ul id="iq-sidebar-toggle" class="iq-menu">                
                 <li class="{{ Request::is('dashboard') ? 'active' : '' }}">
                     <a href="{{ route('dashboard') }}" class="svg-icon">
                         <x-heroicon-o-home class="w-6 h-6" />
@@ -18,7 +18,8 @@
                     </a>
                 </li>
 
-                @if (auth()->user()->can('pos.menu'))
+
+                 @if (auth()->user()->can('pos.menu') && auth()->user()->email == 'admin@gmail.com')
                     <li class="{{ Request::is('pos*') ? 'active' : '' }}">
                         <a href="{{ route('pos.index') }}" class="svg-icon">
                             <x-heroicon-o-shopping-cart class="w-6 h-6" />
@@ -27,7 +28,21 @@
                             </li>
                 @endif
 
+                @if (auth()->user()->can('pos.menu'))
+                    <li class="{{ Request::is('leads*') ? 'active' : '' }}">
+                        <a href="{{ route('leads.index') }}" class="svg-icon">
+                            <x-heroicon-o-user-group class="w-6 h-6" />
+                            <span class="ml-3">Leads</span>
+                            </a>
+                            </li>
+                @endif
+
                 <hr>
+
+
+@if (auth()->user()->email == 'admin@gmail.com')
+    
+
 
                 @if (auth()->user()->can('orders.menu'))
                     <li>
@@ -224,6 +239,9 @@
                         <span class="ml-3">Help</span>
                     </a>
                 </li>
+
+@endif
+
             </ul>
         </nav>
         <div class="p-3"></div>
