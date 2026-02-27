@@ -20,7 +20,7 @@
                                 <div class="col-md-12">
                                     <div class="profile-img-edit">
                                         <div class="crm-profile-img-edit">
-                                            <img class="crm-profile-pic rounded-circle avatar-100" id="image-preview" src="{{ asset('assets/images/user/1.png') }}" alt="profile-pic">
+                                            <img class="crm-profile-pic rounded-circle avatar-100" id="image-preview" src="{{ $userData->photo ? asset('storage/profile/'.$userData->photo) : asset('assets/images/user/1.png') }}" alt="profile-pic">
                                         </div>
                                     </div>
                                 </div>
@@ -94,7 +94,7 @@
                                     <select class="form-control @error('role') is-invalid @enderror" name="role">
                                         <option selected="" disabled>-- Select Role --</option>
                                         @foreach ($roles as $role)
-                                            <option value="{{ $role->id }}" {{ $userData->hasRole($role->name) ? 'selected' : '' }}>{{ $role->name }}</option>
+                                            <option value="{{ $role->name }}" {{ $userData->hasRole($role->name) ? 'selected' : '' }}>{{ $role->name }}</option>
                                         @endforeach
                                     </select>
                                     @error('role')

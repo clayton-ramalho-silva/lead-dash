@@ -71,7 +71,7 @@
                         @forelse ($users as $item)
                         <tr>
                             <td>{{ (($users->currentPage() * 10) - 10) + $loop->iteration  }}</td>
-                            <td>
+                            <td>                                
                                 <img class="avatar-60 rounded" src="{{ $item->photo ? asset('storage/profile/'.$item->photo) : asset('assets/images/user/1.png') }}">
                             </td>
                             <td>{{ $item->name }}</td>
